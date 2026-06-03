@@ -1,11 +1,12 @@
 // modulos externos
 import express from 'express'
+import cors from 'cors'
 
 // modulos internos
 import { times } from './bd.js'
 import { calcularPontos, calcularSaldo, calcularDesempenho } from './opc.js'
-const app = express()
-
+const app = express();
+app.use(cors())
 times.forEach(time => {
   time.pts = calcularPontos(time)
   time.sg = calcularSaldo(time)
