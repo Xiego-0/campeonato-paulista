@@ -1,20 +1,62 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-br">
 <head>
     <meta charset="UTF-8">
-    <title>Buscar Time</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Campeonato Paulista 2026</title>
+
     <link rel="stylesheet" href="styles.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
 
-    <h1>Pesquisar Time</h1>
+    <header>
+        <h1>Campeonato Paulista 2026</h1>
+    </header>
 
-    <input type="text" id="nomeTime">
-    <button onclick="buscarTime()">Buscar</button>
+    <main class="dashboard">
+        <section class="card busca">
+            <h2>Buscar Time</h2>
 
-    <div id="resultado"></div>
+            <input
+                type="text"
+                id="nomeTime"
+                placeholder="Digite o nome do time"
+            >
 
-    <script src="js/time.js"></script>
+            <button onclick="buscarTime()" id="btnBuscar">
+                Buscar
+            </button>
 
+            <div id="resultado"></div>
+        </section>
+
+        <section class="card">
+            <h2>Classificação Geral</h2>
+            <canvas id="graficoClassificacao"></canvas>
+        </section>
+
+        <section class="card">
+            <h2>Desempenho (%)</h2>
+            <canvas id="graficoDesempenho"></canvas>
+        </section>
+        
+        <section class="card">
+            <h2>Times Ordenados por Pontuação</h2>
+            <canvas id="graficoOrdenados"></canvas>
+        </section>
+
+        <section class="card">
+            <h2>4 Maiores Saldos de Gols</h2>
+            <canvas id="graficoSaldo"></canvas>
+        </section>
+
+        <section class="card">
+            <h2>Classificados</h2>
+            <ul id="lista"></ul>
+        </section>
+    </main>
+   <script type="module" src="./js/script.js"></script>
 </body>
 </html>
